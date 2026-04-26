@@ -5,6 +5,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColors } from "@/hooks/useColors";
+import { useBirthday } from "@/context/BirthdayContext";
 
 export type EditAction = "details" | "song" | "messages" | "confetti";
 
@@ -15,6 +16,9 @@ export default function EditBar({
 }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
+  const { state } = useBirthday();
+
+  if (state.locked) return null;
 
   function handle(action: EditAction) {
     if (Platform.OS !== "web") {

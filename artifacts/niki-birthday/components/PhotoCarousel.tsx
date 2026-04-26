@@ -22,11 +22,13 @@ const ICONS = ["✦", "♡", "✧", "✿", "❀"];
 export default function PhotoCarousel() {
   const c = useColors();
   const { state, update } = useBirthday();
+  const locked = state.locked;
   const [idx, setIdx] = useState(0);
   const scrollRef = useRef<ScrollView>(null);
   const [width, setWidth] = useState(Dimensions.get("window").width - 40);
 
   async function pickImage(slot: number) {
+    if (locked) return;
     const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) return;
     const res = await ImagePicker.launchImageLibraryAsync({
@@ -106,14 +108,18 @@ export default function PhotoCarousel() {
                   <Text
                     style={[styles.slideLabel, { color: c.mutedForeground }]}
                   >
-                    tap to add memory {i + 1}
+                    {locked
+                      ? `memory ${i + 1}`
+                      : `tap to add memory ${i + 1}`}
                   </Text>
-                  <Feather
-                    name="image"
-                    size={14}
-                    color={c.mutedForeground}
-                    style={{ marginTop: 6, opacity: 0.6 }}
-                  />
+                  {!locked && (
+                    <Feather
+                      name="image"
+                      size={14}
+                      color={c.mutedForeground}
+                      style={{ marginTop: 6, opacity: 0.6 }}
+                    />
+                  )}
                 </View>
               )}
             </Pressable>
@@ -167,6 +173,7 @@ export default function PhotoCarousel() {
         placeholderTextColor={c.mutedForeground}
         style={[styles.caption, { color: c.plumMid }]}
         multiline
+        editable={!locked}
       />
     </View>
   );

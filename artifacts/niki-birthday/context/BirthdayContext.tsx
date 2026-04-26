@@ -27,6 +27,8 @@ export type BirthdayState = {
   secretMessage: string;
   closingMessage: string;
   closingFrom: string;
+  locked: boolean;
+  pin: string | null;
 };
 
 const DEFAULT_STATE: BirthdayState = {
@@ -76,6 +78,8 @@ const DEFAULT_STATE: BirthdayState = {
     "I think about you every single day. You are the person I want to grow with, laugh with, and love for the rest of my life. Happy 18th — this is just the beginning of us.",
   closingMessage: "Happy 18th, Niki",
   closingFrom: "from your love",
+  locked: false,
+  pin: null,
 };
 
 type Ctx = {

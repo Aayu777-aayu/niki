@@ -7,6 +7,7 @@ import { useBirthday } from "@/context/BirthdayContext";
 export default function LetterCard() {
   const c = useColors();
   const { state, update } = useBirthday();
+  const locked = state.locked;
 
   return (
     <View style={styles.section}>
@@ -24,6 +25,7 @@ export default function LetterCard() {
           onChangeText={(v) => update("letterOpen", v)}
           style={[styles.open, { color: c.plumMid }]}
           multiline
+          editable={!locked}
         />
         <TextInput
           value={state.letterBody}
@@ -31,12 +33,14 @@ export default function LetterCard() {
           style={[styles.body, { color: c.plumSoft }]}
           multiline
           textAlignVertical="top"
+          editable={!locked}
         />
         <TextInput
           value={state.letterClose}
           onChangeText={(v) => update("letterClose", v)}
           style={[styles.close, { color: c.plumMid }]}
           multiline
+          editable={!locked}
         />
       </View>
     </View>

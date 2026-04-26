@@ -9,6 +9,7 @@ import { useBirthday } from "@/context/BirthdayContext";
 export default function SecretMessage() {
   const c = useColors();
   const { state, update } = useBirthday();
+  const locked = state.locked;
   const [unlocked, setUnlocked] = useState(false);
 
   function unlock() {
@@ -35,6 +36,7 @@ export default function SecretMessage() {
             onChangeText={(v) => update("secretMessage", v)}
             multiline
             style={[styles.message, { color: c.cardForeground }]}
+            editable={!locked}
           />
         ) : (
           <View style={styles.lock}>

@@ -15,6 +15,7 @@ import EditModals, { type EditMode } from "@/components/EditModals";
 import EditableList from "@/components/EditableList";
 import Hero from "@/components/Hero";
 import LetterCard from "@/components/LetterCard";
+import LockModal, { type LockMode } from "@/components/LockModal";
 import PhotoCarousel from "@/components/PhotoCarousel";
 import SecretMessage from "@/components/SecretMessage";
 
@@ -23,6 +24,7 @@ function HomeContent() {
   const { state, update } = useBirthday();
   const [confettiTrigger, setConfettiTrigger] = useState(0);
   const [editMode, setEditMode] = useState<EditMode>(null);
+  const [lockMode, setLockMode] = useState<LockMode>(null);
 
   const launchConfetti = useCallback(() => {
     if (Platform.OS !== "web") {
@@ -49,7 +51,11 @@ function HomeContent() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <Hero />
+        <Hero
+          onLongPressUnlock={() => {
+            if (state.locked) setLockMode("unlock");
+          }}
+        />
 
         <View style={styles.content}>
           <BalloonsRow />
@@ -79,11 +85,12 @@ function HomeContent() {
           variant="hearts"
         />
 
-        <ClosingCard />
+        <ClosingCard onLockPress={() => setLockMode("setup")} />
       </ScrollView>
 
       <EditBar onPress={handleEditAction} />
       <EditModals mode={editMode} onClose={() => setEditMode(null)} />
+      <LockModal mode={lockMode} onClose={() => setLockMode(null)} />
       <Confetti trigger={confettiTrigger} />
     </View>
   );

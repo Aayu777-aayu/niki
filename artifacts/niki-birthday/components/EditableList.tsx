@@ -9,6 +9,7 @@ import {
 } from "react-native";
 
 import { useColors } from "@/hooks/useColors";
+import { useBirthday } from "@/context/BirthdayContext";
 
 type Variant = "numbered" | "hearts";
 
@@ -26,6 +27,8 @@ export default function EditableList({
   variant: Variant;
 }) {
   const c = useColors();
+  const { state } = useBirthday();
+  const locked = state.locked;
 
   function update(i: number, value: string) {
     const next = [...items];
@@ -84,8 +87,9 @@ export default function EditableList({
               onChangeText={(v) => update(i, v)}
               style={[styles.text, { color: c.plumSoft }]}
               multiline
+              editable={!locked}
             />
-            {items.length > 1 && (
+            {!locked && items.length > 1 && (
               <Pressable
                 onPress={() => remove(i)}
                 style={styles.removeBtn}
@@ -97,18 +101,20 @@ export default function EditableList({
           </View>
         ))}
       </View>
-      <Pressable
-        onPress={add}
-        style={[
-          styles.addBtn,
-          { borderColor: c.accent },
-        ]}
-      >
-        <Feather name="plus" size={14} color={c.mutedForeground} />
-        <Text style={[styles.addText, { color: c.mutedForeground }]}>
-          {addLabel}
-        </Text>
-      </Pressable>
+      {!locked && (
+        <Pressable
+          onPress={add}
+          style={[
+            styles.addBtn,
+            { borderColor: c.accent },
+          ]}
+        >
+          <Feather name="plus" size={14} color={c.mutedForeground} />
+          <Text style={[styles.addText, { color: c.mutedForeground }]}>
+            {addLabel}
+          </Text>
+        </Pressable>
+      )}
     </View>
   );
 }

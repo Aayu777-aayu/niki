@@ -70,6 +70,11 @@ function GameBalloon({
       ringOpacity.value = withTiming(0, { duration: 400 });
       scale.value = withTiming(0, { duration: 250 });
       opacity.value = withTiming(0, { duration: 250 });
+    } else {
+      ringScale.value = 1;
+      ringOpacity.value = 0;
+      scale.value = withTiming(1, { duration: 280 });
+      opacity.value = withTiming(1, { duration: 280 });
     }
   }, [popped, scale, opacity, ringScale, ringOpacity]);
 

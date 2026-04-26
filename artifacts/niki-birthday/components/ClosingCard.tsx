@@ -15,9 +15,14 @@ import {
 import { useColors } from "@/hooks/useColors";
 import { useBirthday } from "@/context/BirthdayContext";
 
-export default function ClosingCard() {
+export default function ClosingCard({
+  onLockPress,
+}: {
+  onLockPress?: () => void;
+}) {
   const c = useColors();
   const { state, update } = useBirthday();
+  const locked = state.locked;
 
   async function onShare() {
     if (Platform.OS !== "web") {
@@ -47,12 +52,14 @@ export default function ClosingCard() {
           onChangeText={(v) => update("closingMessage", v)}
           style={[styles.title, { color: c.cardForeground }]}
           multiline
+          editable={!locked}
         />
         <TextInput
           value={state.closingFrom}
           onChangeText={(v) => update("closingFrom", v)}
           style={[styles.from, { color: c.primary }]}
           multiline
+          editable={!locked}
         />
       </View>
 
@@ -70,6 +77,33 @@ export default function ClosingCard() {
         </Text>
         <Feather name="arrow-up-right" size={14} color={c.cardForeground} />
       </Pressable>
+
+      {!locked && onLockPress && (
+        <Pressable
+          onPress={onLockPress}
+          style={({ pressed }) => [
+            styles.lockBtn,
+            {
+              borderColor: c.border,
+              backgroundColor: pressed ? c.muted : "transparent",
+            },
+          ]}
+        >
+          <Feather name="lock" size={12} color={c.mutedForeground} />
+          <Text style={[styles.lockText, { color: c.mutedForeground }]}>
+            lock so {state.name} can&apos;t edit
+          </Text>
+        </Pressable>
+      )}
+
+      {locked && (
+        <View style={[styles.lockedHint, { borderColor: c.border }]}>
+          <Feather name="lock" size={11} color={c.mutedForeground} />
+          <Text style={[styles.lockedText, { color: c.mutedForeground }]}>
+            locked for {state.name} — long-press the ♡ in the corner to edit
+          </Text>
+        </View>
+      )}
     </View>
   );
 }
@@ -114,5 +148,33 @@ const styles = StyleSheet.create({
   },
   shareText: {
     fontSize: 13,
+  },
+  lockBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    paddingVertical: 10,
+    borderRadius: 10,
+    borderWidth: 0.5,
+    marginTop: 10,
+  },
+  lockText: {
+    fontSize: 11,
+  },
+  lockedHint: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: 10,
+    borderWidth: 0.5,
+    marginTop: 10,
+  },
+  lockedText: {
+    fontSize: 10,
+    textAlign: "center",
   },
 });

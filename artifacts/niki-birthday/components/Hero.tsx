@@ -24,11 +24,17 @@ import MusicBar from "@/components/MusicBar";
 const fontDisplay = "PlayfairDisplay_500Medium_Italic";
 const fontDisplayRegular = "PlayfairDisplay_400Regular";
 
-export default function Hero() {
+export default function Hero({
+  onLongPressUnlock,
+}: {
+  onLongPressUnlock?: () => void;
+}) {
   const c = useColors();
   const { state, update } = useBirthday();
+  const locked = state.locked;
 
   async function pickHero() {
+    if (locked) return;
     const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) return;
     const res = await ImagePicker.launchImageLibraryAsync({
@@ -75,9 +81,15 @@ export default function Hero() {
 
   return (
     <View style={[styles.hero, { backgroundColor: c.plumDeep }]}>
-      <Animated.View style={[styles.sparkle, { top: 30, left: 28 }, sparkle1Style]}>
-        <Text style={{ color: c.accent, fontSize: 14 }}>♡</Text>
-      </Animated.View>
+      <Pressable
+        onLongPress={onLongPressUnlock}
+        delayLongPress={700}
+        style={[styles.sparkle, { top: 22, left: 18, padding: 14 }]}
+      >
+        <Animated.View style={sparkle1Style}>
+          <Text style={{ color: c.accent, fontSize: 14 }}>♡</Text>
+        </Animated.View>
+      </Pressable>
       <Animated.View style={[styles.sparkle, { top: 54, right: 30 }, sparkle2Style]}>
         <Text style={{ color: c.pinkAccent, fontSize: 18 }}>✦</Text>
       </Animated.View>
@@ -88,13 +100,19 @@ export default function Hero() {
         <Text style={{ color: c.pinkAccent, fontSize: 14 }}>♡</Text>
       </Animated.View>
 
-      <Pressable onPress={pickHero} style={styles.photoWrap}>
+      <Pressable onPress={pickHero} style={styles.photoWrap} disabled={locked}>
         {state.heroPhoto ? (
           <Image source={{ uri: state.heroPhoto }} style={styles.photo} contentFit="cover" />
         ) : (
           <View style={[styles.photoEmpty, { borderColor: c.pinkMute }]}>
-            <Feather name="camera" size={20} color={c.accent} />
-            <Text style={[styles.photoLabel, { color: c.pinkMute }]}>tap to add photo</Text>
+            {locked ? (
+              <Text style={{ fontSize: 28, color: c.accent }}>♡</Text>
+            ) : (
+              <>
+                <Feather name="camera" size={20} color={c.accent} />
+                <Text style={[styles.photoLabel, { color: c.pinkMute }]}>tap to add photo</Text>
+              </>
+            )}
           </View>
         )}
       </Pressable>
