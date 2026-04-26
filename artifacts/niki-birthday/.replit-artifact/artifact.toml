@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "Niki's Birthday"
+version = "1.0.0"
+id = "artifacts/niki-birthday"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 23989
+
+[services.development]
+run = "pnpm --filter @workspace/niki-birthday run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/niki-birthday", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/niki-birthday", "run", "serve" ]
+
+[services.env]
+PORT = "23989"
+BASE_PATH = "/"
