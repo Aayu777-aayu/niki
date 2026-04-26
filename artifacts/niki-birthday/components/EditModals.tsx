@@ -93,8 +93,12 @@ export default function EditModals({
                 value={state.songArtist}
                 onChange={(v) => update("songArtist", v)}
                 placeholder="e.g. Wizkid ft. Tems"
-              />
-              <Text style={[styles.hint, { color: c.mutedForeground }]}>
+              />              <Field
+                label="Song link"
+                value={state.songUri ?? ""}
+                onChange={(v) => update("songUri", v.trim() === "" ? null : v)}
+                placeholder="https://example.com/song"
+              />              <Text style={[styles.hint, { color: c.mutedForeground }]}>
                 The music bar shows the song you want her to play while reading.
               </Text>
             </View>

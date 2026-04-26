@@ -1,4 +1,5 @@
 import { Feather } from "@expo/vector-icons";
+import * as Linking from "expo-linking";
 import React, { useEffect } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, {
@@ -76,6 +77,30 @@ export default function MusicBar() {
           <WaveBar key={i} delay={i} playing={playing} />
         ))}
       </View>
+      <Pressable
+        onPress={async () => {
+          if (!state.songUri) return;
+          const canOpen = await Linking.canOpenURL(state.songUri);
+          if (canOpen) {
+            await Linking.openURL(state.songUri);
+          }
+        }}
+        disabled={!state.songUri}
+        style={({ pressed }) => [
+          styles.linkBtn,
+          {
+            backgroundColor: c.surfaceLight,
+            opacity: state.songUri ? 1 : 0.35,
+            transform: [{ scale: pressed ? 0.96 : 1 }],
+          },
+        ]}
+      >
+        <Feather
+          name="external-link"
+          size={11}
+          color={state.songUri ? c.pinkSoft : c.pinkMute}
+        />
+      </Pressable>
     </View>
   );
 }
@@ -113,5 +138,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     height: 14,
+  },
+  linkBtn: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
